@@ -102,6 +102,10 @@ public enum KeyChordParser {
         if token == "1130" {
             return .typedTimeExample
         }
+        if token == "Space" {
+            // NSEvent delivers the space bar as punctuation(" ").
+            return .punctuation(" ")
+        }
         if let range = DigitRange(rawValue: token) {
             return .digitRange(range)
         }
